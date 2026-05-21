@@ -1,0 +1,24 @@
+name: apellido_post2_u8
+description: "Unidad 8 Post-Contenido 2 — DevTools, Isolates y Firebase Performance Monitoring"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Firebase core y Performance Monitoring
+  firebase_core: ^3.1.0
+  firebase_performance: ^0.9.4+4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

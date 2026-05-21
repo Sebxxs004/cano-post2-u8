@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- INTERNET permission requerida para Flutter DevTools y Firebase -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application>
+        <!--
+            ✅ Activa el output de Firebase Performance en Logcat (solo debug).
+            Permite verificar la traza catalog_load inmediatamente sin esperar
+            12-24h a que aparezca en Firebase Console.
+            Equivalente a: adb shell setprop log.tag.FirebasePerformance DEBUG
+        -->
+        <meta-data
+            android:name="firebase_performance_logcat_enabled"
+            android:value="true" />
+    </application>
+</manifest>
