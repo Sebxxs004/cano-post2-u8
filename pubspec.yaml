@@ -13,7 +13,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   # Firebase core y Performance Monitoring
   firebase_core: ^3.1.0
-  firebase_performance: ^0.9.4+4
+  firebase_performance: ^0.10.1+10
 
 dev_dependencies:
   flutter_test:
