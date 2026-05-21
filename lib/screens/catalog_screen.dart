@@ -121,7 +121,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
     stopwatch.stop();
 
     // Agrega métrica custom: número de productos parseados
-    trace.putMetric('product_count', products.length);
+    // setMetric registra métricas int (putMetric fue renombrado en firebase_performance 0.10.x)
+    trace.setMetric('product_count', products.length);
     await trace.stop(); // Registra duración y métricas en Firebase
 
     setState(() {
@@ -173,7 +174,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         const SizedBox(height: 16),
                         Text(
                           'Cargando catálogo…',
-                          style: TextStyle(color: colorScheme.onSurface.withOpacity(0.7)),
+                          style: TextStyle(color: colorScheme.onSurface.withValues(alpha: 0.7)),
                         ),
                       ],
                     ),
@@ -264,7 +265,7 @@ class _StatusBanner extends StatelessWidget {
             Text(
               'Tiempo: $duration  •  Productos: $productCount',
               style: TextStyle(
-                color: colorScheme.onPrimaryContainer.withOpacity(0.8),
+                color: colorScheme.onPrimaryContainer.withValues(alpha: 0.8),
                 fontSize: 12,
               ),
             ),
@@ -289,7 +290,7 @@ class _ProductTile extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: colorScheme.primary.withOpacity(0.15),
+          backgroundColor: colorScheme.primary.withValues(alpha: 0.15),
           child: Text(
             '#${product.id}',
             style: TextStyle(
@@ -327,7 +328,7 @@ class _EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.inventory_2_outlined, size: 72, color: colorScheme.primary.withOpacity(0.4)),
+          Icon(Icons.inventory_2_outlined, size: 72, color: colorScheme.primary.withValues(alpha: 0.4)),
           const SizedBox(height: 16),
           Text(
             'Catálogo vacío',
@@ -340,7 +341,7 @@ class _EmptyState extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Presiona el botón ➕ para cargar productos',
-            style: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
+            style: TextStyle(color: colorScheme.onSurface.withValues(alpha: 0.6)),
           ),
           const SizedBox(height: 24),
           FilledButton.icon(
