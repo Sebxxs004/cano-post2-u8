@@ -1,0 +1,25 @@
+Coloca aqui las capturas requeridas:
+
+- devtools_timeline_baseline.png  -> DevTools Timeline con frames rojos (version bloqueante)
+- devtools_timeline_optimized.png -> DevTools Timeline con frames verdes (version compute())
+- logcat_firebase_trace.png       -> Logcat mostrando "Logging trace metric catalog_load"
+
+Como obtener cada captura:
+
+1. DEVTOOLS TIMELINE BASELINE:
+   - Ejecutar: flutter run --profile
+   - Abrir DevTools (URL impresa en terminal)
+   - Performance > Timeline > Record
+   - Tocar el boton "Bloqueante" en la app
+   - Detener grabacion y hacer screenshot
+
+2. DEVTOOLS TIMELINE OPTIMIZADO:
+   - Mismos pasos pero tocar "Optimizado (Isolate)"
+   - Los frames deben aparecer verdes (< 16ms)
+
+3. LOGCAT FIREBASE:
+   - Ejecutar: flutter run --debug
+   - Abrir Logcat en Android Studio o: adb logcat -s FirebasePerformance
+   - Tocar "Firebase Tracing" en la app
+   - Buscar: "Logging trace metric catalog_load"
+   - Hacer screenshot del Logcat
